@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños, Mi Amor! ❤️🫰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;1,600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0714;
+      --bg-gradient: radial-gradient(circle at 20% 15%, #380d47 0%, #170821 48%, #08030c 100%);
+      --pink-neon: #ff2a85;
+      --sakura-pink: #ff85b3;
+      --red-curl: #ff4d4d;
+      --gold: #ffd166;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-border: rgba(255, 255, 255, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-color: var(--bg-dark);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* PANTALLA INICIAL */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #360c45 0%, #08030c 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 25px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-heart {
+      font-size: 4.8rem;
+      animation: heartbeat 1.2s infinite;
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 20px rgba(255, 42, 133, 0.8));
+    }
+
+    .btn-start {
+      margin-top: 28px;
+      background: linear-gradient(135deg, var(--pink-neon), #ff6b9d, var(--red-curl));
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+      border: none;
+      color: #fff;
+      padding: 18px 42px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 0 35px rgba(255, 42, 133, 0.8);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .btn-start:hover {
+      transform: scale(1.08);
+    }
+
+    /* REPRODUCTOR FLOTANTE DE MÚSICA */
+    .music-pill {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 998;
+      background: rgba(20, 8, 28, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--pink-neon);
+      border-radius: 50px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .music-pill:hover { transform: scale(1.05); }
+
+    .music-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .music-bars span {
+      width: 3px;
+      background: var(--pink-neon);
+      border-radius: 2px;
+      animation: eq 0.8s infinite ease-in-out;
+    }
+    .music-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .music-bars span:nth-child(3) { animation-delay: 0.4s; }
+    .music-bars.paused span { animation-play-state: paused; height: 4px !important; }
+
+    /* CANVAS DE PÉTALOS SAKURA Y PARTÍCULAS */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ESTELA AL TOCAR LA PANTALLA */
+    .touch-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      font-size: 1.3rem;
+      animation: sparkleFloat 1s ease-out forwards;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* ANIMACIONES DE ENTRADA AL HACER SCROLL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px) scale(0.97);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* HERO SECTION */
+    header.hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 15px;
+    }
+
+    .badge {
+      background: linear-gradient(90deg, var(--pink-neon), var(--sakura-pink), var(--red-curl));
+      padding: 9px 24px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      box-shadow: 0 0 25px rgba(255, 42, 133, 0.65);
+      margin-bottom: 22px;
+      animation: heartbeat 2.2s infinite;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7.5vw, 5.4rem);
+      line-height: 1.1;
+      background: linear-gradient(to right, #fff, #ffc2dc, #ffd166, #ff85b3);
+      background-size: 200% auto;
+      animation: shimmerText 4s linear infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      max-width: 680px;
+      color: #e8daf0;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+
+    .btn-scroll {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: #fff;
+      padding: 15px 36px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      text-decoration: none;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-scroll:hover {
+      transform: translateY(-5px) scale(1.06);
+      background: var(--pink-neon);
+      border-color: var(--pink-neon);
+      box-shadow: 0 12px 30px rgba(255, 42, 133, 0.65);
+    }
+
+    /* TARJETA SNOOPY ANIMADO */
+    .snoopy-box {
+      margin: 10px auto 50px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 133, 179, 0.08));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 133, 179, 0.35);
+      border-radius: 30px;
+      padding: 28px 32px;
+      max-width: 700px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .snoopy-svg {
+      width: 100px;
+      height: 100px;
+      flex-shrink: 0;
+      animation: wiggle 2.8s ease-in-out infinite;
+    }
+
+    .snoopy-text h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .snoopy-text p {
+      font-size: 0.98rem;
+      color: #f6ebf9;
+      line-height: 1.55;
+    }
+
+    /* SECCIÓN K-DRAMA / COREANOS */
+    .kdrama-card {
+      background: linear-gradient(145deg, rgba(255, 133, 179, 0.14), rgba(147, 51, 234, 0.12));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 182, 213, 0.35);
+      border-radius: 30px;
+      padding: 38px 25px;
+      margin: 50px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(255, 42, 133, 0.18);
+    }
+
+    .korean-hangul {
+      font-size: 1.1rem;
+      letter-spacing: 4px;
+      color: var(--sakura-pink);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .finger-heart-btn {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ff7eb3, #ff2a85);
+      border: 2px solid rgba(255,255,255,0.4);
+      color: #fff;
+      padding: 15px 32px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 42, 133, 0.5);
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .finger-heart-btn:active {
+      transform: scale(0.92);
+    }
+
+    #love-counter-msg {
+      margin-top: 14px;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--gold);
+      font-size: 1.05rem;
+      min-height: 24px;
+    }
+
+    /* SECCIÓN DE LOS 2 VIDEOS DEL MALILLA */
+    .section-card {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 30px;
+      padding: 40px 25px;
+      margin: 60px 0;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .section-title span {
+      color: var(--pink-neon);
+    }
+
+    .malilla-msg {
+      font-size: 1.12rem;
+      color: #ffd6e7;
+      max-width: 720px;
+      margin: 0 auto 35px;
+      font-style: italic;
+      background: rgba(255, 42, 133, 0.14);
+      padding: 18px 25px;
+      border-radius: 20px;
+      border-left: 4px solid var(--pink-neon);
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .video-card {
+      background: rgba(0, 0, 0, 0.45);
+      border: 2px solid var(--pink-neon);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(255, 42, 133, 0.35);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(255, 42, 133, 0.6);
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-label {
+      padding: 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: var(--gold);
+      background: rgba(255, 42, 133, 0.14);
+    }
+
+    /* ROLLO FOTOGRÁFICO CON ZOOM AL TOCAR */
+    .film-section {
+      margin: 80px 0;
+      overflow: hidden;
+    }
+
+    .film-strip-container {
+      background: #111;
+      padding: 24px 0;
+      border-top: 6px dashed #e5e5e5;
+      border-bottom: 6px dashed #e5e5e5;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      position: relative;
+      transform: rotate(-1.5deg);
+      margin: 30px -20px;
+    }
+
+    .film-track {
+      display: flex;
+      gap: 22px;
+      width: max-content;
+      animation: scrollFilm 35s linear infinite;
+    }
+
+    .film-track:hover {
+      animation-play-state: paused;
+    }
+
+    .photo-frame {
+      width: 240px;
+      height: 305px;
+      background: #fff;
+      padding: 12px 12px 42px 12px;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      transition: transform 0.3s ease;
+      position: relative;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .photo-frame:hover {
+      transform: scale(1.08) rotate(2deg);
+      z-index: 10;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 6px;
+      right: 6px;
+      text-align: center;
+      color: #222;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* MODAL LIGHTBOX PARA VER FOTO EN GRANDE */
+    #photo-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 12, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 10000;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    #photo-modal.open {
+      display: flex;
+    }
+
+    .modal-polaroid {
+      background: #fff;
+      padding: 15px 15px 55px 15px;
+      border-radius: 10px;
+      max-width: 90vw;
+      max-height: 80vh;
+      box-shadow: 0 20px 60px rgba(255, 42, 133, 0.5);
+      text-align: center;
+      position: relative;
+    }
+
+    .modal-polaroid img {
+      max-width: 100%;
+      max-height: 62vh;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .modal-polaroid p {
+      color: #1e1e24;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      margin-top: 14px;
+    }
+
+    /* 100 RAZONES PARA AMARTE */
+    .btn-random {
+      background: linear-gradient(135deg, var(--pink-neon), #ff758f);
+      border: none;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 42, 133, 0.5);
+      transition: transform 0.2s;
+      margin-bottom: 25px;
+    }
+
+    .btn-random:active { transform: scale(0.95); }
+
+    .spotlight-reason {
+      background: rgba(255, 209, 102, 0.14);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      border-radius: 22px;
+      padding: 25px;
+      max-width: 650px;
+      margin: 0 auto 35px;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.25s ease;
+    }
+
+    .spotlight-num {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .spotlight-text {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 10px;
+    }
+
+    .reasons-grid::-webkit-scrollbar { width: 8px; }
+    .reasons-grid::-webkit-scrollbar-thumb { background: var(--pink-neon); border-radius: 10px; }
+
+    .reason-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: left;
+      transition: all 0.3s ease;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 42, 133, 0.18);
+      border-color: var(--pink-neon);
+    }
+
+    .reason-card span {
+      display: inline-block;
+      background: var(--pink-neon);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .reason-card p {
+      font-size: 0.95rem;
+      color: #f4eaf8;
+      line-height: 1.45;
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 20px 85px;
+      color: #cbb5d9;
+      font-size: 0.95rem;
+    }
+
+    /* KEYFRAMES */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.12); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+    }
+
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes scrollFilm {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes eq {
+      0%, 100% { height: 5px; }
+      50% { height: 16px; }
+    }
+
+    @keyframes sparkleFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(1.5) rotate(25deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .snoopy-box { flex-direction: column; text-align: center; }
+      .photo-frame { width: 190px; height: 245px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUDIO DE FONDO DEL MALILLA (si existe) -->
+  <audio id="bg-music" loop>
+    <source src="cancion_malilla.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PANTALLA DE ENTRADA -->
+  <div id="intro-overlay">
+    <div class="intro-heart">🫰❤️</div>
+    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px;">
+      생일 축하해, Mi Amor ✨
+    </h2>
+    <p style="color: #e2d4eb; max-width: 480px; font-size: 1.05rem;">
+      Sube el volumen de tu cel y toca el botón para abrir tu regalo de cumpleaños 🎁
+    </p>
+    <button class="btn-start" onclick="startExperience()">Abrir mi sorpresa 💖🫰</button>
+  </div>
+
+  <!-- BOTÓN FLOTANTE DE MÚSICA -->
+  <div class="music-pill" onclick="toggleMusic()" title="Pausar / Reanudar música">
+    <div class="music-bars" id="music-bars">
+      <span></span><span></span><span></span>
+    </div>
+    <span style="font-family: 'Fredoka', sans-serif; font-size: 0.88rem;" id="music-status">El Malilla 🎶</span>
+  </div>
+
+  <!-- MODAL PARA VER FOTO EN GRANDE -->
+  <div id="photo-modal" onclick="closePhotoModal()">
+    <div class="modal-polaroid" onclick="event.stopPropagation()">
+      <img id="modal-img" src="" alt="Foto">
+      <p id="modal-caption"></p>
+      <small style="color: #888; display: block; margin-top: 6px;">Toca afuera para cerrar</small>
+    </div>
+  </div>
+
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="container">
+    <!-- PORTADA -->
+    <header class="hero">
+      <div class="badge">🌸 HOY ES TU DÍA ESPECIAL • 생일 축하해 🌸</div>
+      <h1>¡Feliz Cumpleaños,<br>Mi Niña Hermosa! ❤️</h1>
+      <p>
+        Quise hacerte un rinconcito en internet solo para ti, porque te mereces todo lo bonito de este mundo (y porque amo cada locura, cada sonrisa y hasta cada pleito contigo).
+      </p>
+      <a href="#sorpresa" class="btn-scroll">Ver tus sorpresas 🎁</a>
+    </header>
+
+    <!-- TARJETA CURSI ESTILO SNOOPY -->
+    <div id="sorpresa" class="snoopy-box reveal">
+      <svg class="snoopy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="56" fill="#FFF5F8" stroke="#FF2A85" stroke-width="3"/>
+        <ellipse cx="42" cy="64" rx="11" ry="22" transform="rotate(12 42 64)" fill="#1E1E24"/>
+        <path d="M45 42C45 31 58 26 72 30C86 34 96 44 95 54C94 63 82 66 70 66H54C47 66 45 54 45 42Z" fill="#FFFFFF" stroke="#1E1E24" stroke-width="3"/>
+        <ellipse cx="94" cy="49" rx="5" ry="4" fill="#1E1E24"/>
+        <path d="M63 43C65 40 69 40 71 43" stroke="#1E1E24" stroke-width="3" stroke-linecap="round"/>
+        <path d="M68 56C74 59 82 58 86 54" stroke="#1E1E24" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="52" y="66" width="20" height="5" rx="2.5" fill="#FF2A85"/>
+        <path d="M28 34C28 31 24 29 22 32C20 29 16 31 16 34C16 38 22 42 22 42C22 42 28 38 28 34Z" fill="#FF2A85"/>
+        <path d="M98 25C98 23 95 21.5 93.5 23.5C92 21.5 89 23 89 25C89 28 93.5 31 93.5 31C93.5 31 98 28 98 25Z" fill="#FF4D4D"/>
+      </svg>
+      <div class="snoopy-text">
+        <h3>Un recordatorio cursi para ti 🐾❤️</h3>
+        <p>
+          "No importa qué tan chaparrita o pelionera te pongas, siempre vas a ser mi persona favorita en todo el universo. Gracias por hacerme tan feliz."
+        </p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN K-DRAMA / COREANOS -->
+    <section class="kdrama-card reveal">
+      <span class="korean-hangul">너는 내 세상이야 • SARANGHAE 🫰🌸</span>
+      <h2 class="section-title">Nuestro Propio <span>K-Drama</span> 🎬✨</h2>
+      <p style="color: #f3e6fa; max-width: 660px; margin: 0 auto; line-height: 1.65; font-size: 1.05rem;">
+        Sé que te encantan los coreanos y todas esas escenas bonitas de novela... pero la neta ningún oppa de la tele me gana en quererte tanto, mi niña de chinos rojos. ¡Hoy tú eres la protagonista!
+      </p>
+      <button class="finger-heart-btn" onclick="sendKoreanLove()">🫰 Mandar corazoncito coreano (Tócame)</button>
+      <div id="love-counter-msg"></div>
+    </section>
+
+    <!-- SECCIÓN CON LOS 2 VIDEOS DEL MALILLA -->
+    <section class="section-card reveal">
+      <h2 class="section-title">Invitado Especial: <span>El Malilla</span> 🔥🎤</h2>
+      <div class="malilla-msg">
+        "Yo sé que te gusta un chorro El Malilla, y como no pude traértelo hasta acá para cantarte Las Mañanitas, ¡te conseguí estos dos saludos especiales solo para ti! jajaja ❤️"
+      </div>
+
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video class="malilla-vid" controls playsinline>
+              <source src="videos/malilla1.mp4" type="video/mp4">
+              Tu navegador no soporta el video.
+            </video>
+          </div>
+          <div class="video-label">Saludo #1 pal cumple 🎂🔥</div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-wrapper">
+            <video class="malilla-vid" controls playsinline>
+              <source src="videos/malilla2.mp4" type="video/mp4">
+              Tu navegador no soporta el video.
+            </video>
+          </div>
+          <div class="video-label">Saludo #2 pa mi niña ❤️🎤</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLLO FOTOGRÁFICO DINÁMICO -->
+    <section class="film-section reveal">
+      <h2 class="section-title" style="text-align: center;">Nuestro <span>Rollo Fotográfico</span> 📸🎞️</h2>
+      <p style="text-align: center; color: #d8c3e5; margin-bottom: 15px;">Toca cualquier foto para verla en grande ✨</p>
+
+      <div class="film-strip-container">
+        <div class="film-track" id="film-track"></div>
+      </div>
+    </section>
+
+    <!-- 100 RAZONES PARA AMARTE -->
+    <section class="section-card reveal">
+      <h2 class="section-title">100 Razones Para <span>Amarte</span> 💖</h2>
+      <p style="color: #e2d4eb; margin-bottom: 20px;">Toca el botón para sacar una razón al azar o desliza para leerlas todas</p>
+
+      <button class="btn-random" onclick="showRandomReason()">🎲 Dame una razón aleatoria</button>
+
+      <div class="spotlight-reason" id="spotlight">
+        <div class="spotlight-num" id="spot-num">Razón #1</div>
+        <div class="spotlight-text" id="spot-text">Por esos chinos rojos preciosos que te quedan increíbles.</div>
+      </div>
+
+      <div class="reasons-grid" id="reasons-grid"></div>
+    </section>
+
+    <footer>
+      Hecho con todo mi corazón para ti • 사랑해 • ¡Feliz Cumpleaños! 🎂❤️🫰
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. TUS FOTOS (77 fotos de E:\novia\Fotos)
+    // ==========================================
+    const misFotos = [
+      { "archivo": "fotos/foto-01.jpeg", "frase": "Nuestro recuerdo 1" },
+      { "archivo": "fotos/foto-02.jpeg", "frase": "Nuestro recuerdo 2" },
+      { "archivo": "fotos/foto-03.jpeg", "frase": "Nuestro recuerdo 3" },
+      { "archivo": "fotos/foto-04.jpeg", "frase": "Nuestro recuerdo 4" },
+      { "archivo": "fotos/foto-05.jpeg", "frase": "Nuestro recuerdo 5" },
+      { "archivo": "fotos/foto-06.jpeg", "frase": "Nuestro recuerdo 6" },
+      { "archivo": "fotos/foto-07.jpeg", "frase": "Nuestro recuerdo 7" },
+      { "archivo": "fotos/foto-08.jpeg", "frase": "Nuestro recuerdo 8" },
+      { "archivo": "fotos/foto-09.jpeg", "frase": "Nuestro recuerdo 9" },
+      { "archivo": "fotos/foto-10.jpeg", "frase": "Nuestro recuerdo 10" },
+      { "archivo": "fotos/foto-11.jpeg", "frase": "Nuestro recuerdo 11" },
+      { "archivo": "fotos/foto-12.jpeg", "frase": "Nuestro recuerdo 12" },
+      { "archivo": "fotos/foto-13.jpeg", "frase": "Nuestro recuerdo 13" },
+      { "archivo": "fotos/foto-14.jpeg", "frase": "Nuestro recuerdo 14" },
+      { "archivo": "fotos/foto-15.jpeg", "frase": "Nuestro recuerdo 15" },
+      { "archivo": "fotos/foto-16.jpeg", "frase": "Nuestro recuerdo 16" },
+      { "archivo": "fotos/foto-17.jpeg", "frase": "Nuestro recuerdo 17" },
+      { "archivo": "fotos/foto-18.jpeg", "frase": "Nuestro recuerdo 18" },
+      { "archivo": "fotos/foto-19.jpeg", "frase": "Nuestro recuerdo 19" },
+      { "archivo": "fotos/foto-20.jpeg", "frase": "Nuestro recuerdo 20" },
+      { "archivo": "fotos/foto-21.jpeg", "frase": "Nuestro recuerdo 21" },
+      { "archivo": "fotos/foto-22.jpeg", "frase": "Nuestro recuerdo 22" },
+      { "archivo": "fotos/foto-23.jpeg", "frase": "Nuestro recuerdo 23" },
+      { "archivo": "fotos/foto-24.jpeg", "frase": "Nuestro recuerdo 24" },
+      { "archivo": "fotos/foto-25.jpeg", "frase": "Nuestro recuerdo 25" },
+      { "archivo": "fotos/foto-26.jpeg", "frase": "Nuestro recuerdo 26" },
+      { "archivo": "fotos/foto-27.jpeg", "frase": "Nuestro recuerdo 27" },
+      { "archivo": "fotos/foto-28.jpeg", "frase": "Nuestro recuerdo 28" },
+      { "archivo": "fotos/foto-29.jpeg", "frase": "Nuestro recuerdo 29" },
+      { "archivo": "fotos/foto-30.jpeg", "frase": "Nuestro recuerdo 30" },
+      { "archivo": "fotos/foto-31.jpeg", "frase": "Nuestro recuerdo 31" },
+      { "archivo": "fotos/foto-32.jpeg", "frase": "Nuestro recuerdo 32" },
+      { "archivo": "fotos/foto-33.jpeg", "frase": "Nuestro recuerdo 33" },
+      { "archivo": "fotos/foto-34.jpeg", "frase": "Nuestro recuerdo 34" },
+      { "archivo": "fotos/foto-35.jpeg", "frase": "Nuestro recuerdo 35" },
+      { "archivo": "fotos/foto-36.jpeg", "frase": "Nuestro recuerdo 36" },
+      { "archivo": "fotos/foto-37.jpeg", "frase": "Nuestro recuerdo 37" },
+      { "archivo": "fotos/foto-38.jpeg", "frase": "Nuestro recuerdo 38" },
+      { "archivo": "fotos/foto-39.jpeg", "frase": "Nuestro recuerdo 39" },
+      { "archivo": "fotos/foto-40.jpeg", "frase": "Nuestro recuerdo 40" },
+      { "archivo": "fotos/foto-41.jpeg", "frase": "Nuestro recuerdo 41" },
+      { "archivo": "fotos/foto-42.jpeg", "frase": "Nuestro recuerdo 42" },
+      { "archivo": "fotos/foto-43.jpeg", "frase": "Nuestro recuerdo 43" },
+      { "archivo": "fotos/foto-44.jpeg", "frase": "Nuestro recuerdo 44" },
+      { "archivo": "fotos/foto-45.jpeg", "frase": "Nuestro recuerdo 45" },
+      { "archivo": "fotos/foto-46.jpeg", "frase": "Nuestro recuerdo 46" },
+      { "archivo": "fotos/foto-47.jpeg", "frase": "Nuestro recuerdo 47" },
+      { "archivo": "fotos/foto-48.jpeg", "frase": "Nuestro recuerdo 48" },
+      { "archivo": "fotos/foto-49.jpeg", "frase": "Nuestro recuerdo 49" },
+      { "archivo": "fotos/foto-50.jpeg", "frase": "Nuestro recuerdo 50" },
+      { "archivo": "fotos/foto-51.jpeg", "frase": "Nuestro recuerdo 51" },
+      { "archivo": "fotos/foto-52.jpeg", "frase": "Nuestro recuerdo 52" },
+      { "archivo": "fotos/foto-53.jpeg", "frase": "Nuestro recuerdo 53" },
+      { "archivo": "fotos/foto-54.jpeg", "frase": "Nuestro recuerdo 54" },
+      { "archivo": "fotos/foto-55.jpeg", "frase": "Nuestro recuerdo 55" },
+      { "archivo": "fotos/foto-56.jpeg", "frase": "Nuestro recuerdo 56" },
+      { "archivo": "fotos/foto-57.jpeg", "frase": "Nuestro recuerdo 57" },
+      { "archivo": "fotos/foto-58.jpeg", "frase": "Nuestro recuerdo 58" },
+      { "archivo": "fotos/foto-59.jpeg", "frase": "Nuestro recuerdo 59" },
+      { "archivo": "fotos/foto-60.jpeg", "frase": "Nuestro recuerdo 60" },
+      { "archivo": "fotos/foto-61.jpeg", "frase": "Nuestro recuerdo 61" },
+      { "archivo": "fotos/foto-62.jpeg", "frase": "Nuestro recuerdo 62" },
+      { "archivo": "fotos/foto-63.jpeg", "frase": "Nuestro recuerdo 63" },
+      { "archivo": "fotos/foto-64.jpeg", "frase": "Nuestro recuerdo 64" },
+      { "archivo": "fotos/foto-65.jpeg", "frase": "Nuestro recuerdo 65" },
+      { "archivo": "fotos/foto-66.jpeg", "frase": "Nuestro recuerdo 66" },
+      { "archivo": "fotos/foto-67.jpeg", "frase": "Nuestro recuerdo 67" },
+      { "archivo": "fotos/foto-68.jpeg", "frase": "Nuestro recuerdo 68" },
+      { "archivo": "fotos/foto-69.jpeg", "frase": "Nuestro recuerdo 69" },
+      { "archivo": "fotos/foto-70.jpeg", "frase": "Nuestro recuerdo 70" },
+      { "archivo": "fotos/foto-71.jpeg", "frase": "Nuestro recuerdo 71" },
+      { "archivo": "fotos/foto-72.jpeg", "frase": "Nuestro recuerdo 72" },
+      { "archivo": "fotos/foto-73.jpeg", "frase": "Nuestro recuerdo 73" },
+      { "archivo": "fotos/foto-74.jpeg", "frase": "Nuestro recuerdo 74" },
+      { "archivo": "fotos/foto-75.jpeg", "frase": "Nuestro recuerdo 75" },
+      { "archivo": "fotos/foto-76.jpeg", "frase": "Nuestro recuerdo 76" },
+      { "archivo": "fotos/foto-77.jpeg", "frase": "Nuestro recuerdo 77" }
+    ];
+
+    const track = document.getElementById('film-track');
+    const fotosInfinitas = [...misFotos, ...misFotos];
+    fotosInfinitas.forEach(foto => {
+      const frame = document.createElement('div');
+      frame.className = 'photo-frame';
+      frame.innerHTML = `
+        <img src="${foto.archivo}" alt="${foto.frase}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=500&q=80'">
+        <div class="photo-caption">${foto.frase}</div>
+      `;
+      frame.onclick = () => openPhotoModal(foto.archivo, foto.frase);
+      track.appendChild(frame);
+    });
+    track.style.animationDuration = `${Math.max(30, misFotos.length * 2)}s`;
+
+    function openPhotoModal(src, caption) {
+      const modal = document.getElementById('photo-modal');
+      const img = document.getElementById('modal-img');
+      img.src = src;
+      img.onerror = () => { img.src = 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80'; };
+      document.getElementById('modal-caption').textContent = caption;
+      modal.classList.add('open');
+    }
+
+    function closePhotoModal() {
+      document.getElementById('photo-modal').classList.remove('open');
+    }
+
+    // ==========================================
+    // 2. MÚSICA Y VIDEOS DEL MALILLA
+    // ==========================================
+    const bgMusic = document.getElementById('bg-music');
+    const musicBars = document.getElementById('music-bars');
+    const musicStatus = document.getElementById('music-status');
+    const videos = document.querySelectorAll('.malilla-vid');
+    let wasMusicPlayingBeforeVideo = false;
+    bgMusic.volume = 0.45;
+
+    function startExperience() {
+      document.getElementById('intro-overlay').classList.add('hidden');
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 35);
+      bgMusic.play().then(() => {
+        musicBars.classList.remove('paused');
+        musicStatus.textContent = "El Malilla 🎶";
+      }).catch(() => {
+        musicBars.classList.add('paused');
+        musicStatus.textContent = "Poner música 🎶";
+      });
+    }
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        videos.forEach(v => v.pause());
+        bgMusic.play();
+        musicBars.classList.remove('paused');
+        musicStatus.textContent = "El Malilla 🎶";
+      } else {
+        bgMusic.pause();
+        musicBars.classList.add('paused');
+        musicStatus.textContent = "Pausada ⏸️";
+      }
+    }
+
+    videos.forEach((vid, idx) => {
+      vid.addEventListener('play', () => {
+        videos.forEach((otherVid, otherIdx) => {
+          if (idx !== otherIdx) otherVid.pause();
+        });
+        if (!bgMusic.paused) {
+          wasMusicPlayingBeforeVideo = true;
+          bgMusic.pause();
+          musicBars.classList.add('paused');
+          musicStatus.textContent = "Video sonando 🎬";
+        }
+      });
+
+      vid.addEventListener('pause', () => {
+        const anyPlaying = Array.from(videos).some(v => !v.paused);
+        if (!anyPlaying && wasMusicPlayingBeforeVideo) {
+          bgMusic.play();
+          musicBars.classList.remove('paused');
+          musicStatus.textContent = "El Malilla 🎶";
+          wasMusicPlayingBeforeVideo = false;
+        }
+      });
+    });
+
+    // ==========================================
+    // 3. BOTÓN DE CORAZONCITOS COREANOS + EXPLOSIÓN
+    // ==========================================
+    let loveClicks = 0;
+    const koreanPhrases = [
+      "사랑해 (Saranghae) — ¡Te amo muchísimo! 🫰❤️",
+      "내 사랑 (Nae sarang) — Eres mi amorcito 🌸",
+      "행복한 생일 — ¡Feliz cumple a mi chaparrita! 🎂",
+      "Ni los de BTS o Stray Kids me ganan en quererte jajaja 🫰🔥",
+      "¡Mil besos para esos chinos rojos! 💋✨"
+    ];
+
+    function sendKoreanLove() {
+      loveClicks++;
+      const msg = koreanPhrases[(loveClicks - 1) % koreanPhrases.length];
+      document.getElementById('love-counter-msg').textContent = `${msg} (${loveClicks}x)`;
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.6, 25);
+    }
+
+    function burstHearts(x, y, count) {
+      const emojis = ['🫰', '❤️', '🌸', '💖', '✨', '🐾'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.position = 'fixed';
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.fontSize = `${Math.random() * 18 + 16}px`;
+        el.style.pointerEvents = 'none';
+        el.style.zIndex = '9999';
+        el.style.transition = 'all 1.2s cubic-bezier(0.16, 1, 0.3, 1)';
+        document.body.appendChild(el);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 220 + 50;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 60;
+
+        requestAnimationFrame(() => {
+          el.style.transform = `translate(${dx}px, ${dy}px) scale(1.3) rotate(${Math.random()*60-30}deg)`;
+          el.style.opacity = '0';
+        });
+
+        setTimeout(() => el.remove(), 1250);
+      }
+    }
+
+    // Estela mágica al deslizar el dedo o mouse
+    let lastSparkle = 0;
+    function createTrail(x, y) {
+      const now = Date.now();
+      if (now - lastSparkle < 65) return;
+      lastSparkle = now;
+
+      const trailEmojis = ['🫰', '🌸', '✨', '💖'];
+      const s = document.createElement('div');
+      s.className = 'touch-sparkle';
+      s.textContent = trailEmojis[Math.floor(Math.random() * trailEmojis.length)];
+      s.style.left = `${x}px`;
+      s.style.top = `${y}px`;
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1000);
+    }
+
+    window.addEventListener('mousemove', e => createTrail(e.clientX, e.clientY));
+    window.addEventListener('touchmove', e => {
+      if (e.touches[0]) createTrail(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    // ==========================================
+    // 4. ANIMACIÓN DE APARICIÓN AL HACER SCROLL
+    // ==========================================
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ==========================================
+    // 5. LAS 100 RAZONES PARA AMARTE
+    // ==========================================
+    const customReasons = [
+      "Por esos chinos rojos preciosos que te quedan increíbles.",
+      "Porque eres mi chaparrita favorita en todo el planeta.",
+      "Por la forma en la que se cierran tus ojitos chinitos cada vez que sonríes de verdad.",
+      "Porque estás bien flaquita y perfecta para abrazarte todo el día.",
+      "Hasta cuando te pones bien pelionera me haces reír y me encantas.",
+      "Por cómo te emocionas cuando escuchas tus rolitas del Malilla.",
+      "Porque aunque te gusten un chorro los coreanos, tú eres mil veces más bonita que cualquier idol.",
+      "Porque tu risa es literalmente mi sonido favorito.",
+      "Por lo auténtica que eres y porque nunca finges ser alguien más.",
+      "Porque a tu lado cualquier día aburrido se vuelve nuestro propio K-Drama.",
+      "Por esos ojitos chinitos que me derriten cada vez que me miras.",
+      "Porque aunque te enojes rápido, también tienes el corazón más noble.",
+      "Por la forma en que se te acomodan tus rizos rojos con el aire.",
+      "Porque me haces querer ser mejor persona todos los días.",
+      "Por tus abrazos que reinician mi vida entera.",
+      "Porque contigo puedo ser yo mismo sin miedo a nada.",
+      "Por tus caras de enojo cuando te hago bromas (te ves bien tierna aunque digas que no).",
+      "Porque eres la mujer más guapa que he visto en mi vida.",
+      "Por la vibra tan bonita que transmites a donde llegas.",
+      "Porque me encanta molestarte solo para ver cómo cierras tus ojitos al reír."
+    ];
+
+    const extraTemplates = [
+      "Por tu forma tan única de ver la vida y contagiar alegría.",
+      "Porque cada mensaje tuyo me alegra el día al instante.",
+      "Por lo valiente y fuerte que eres ante cualquier reto.",
+      "Porque simplemente existir ya hace que mi mundo sea mejor.",
+      "Por la paz que siento cuando estoy contigo.",
+      "Porque eres mi novia, mi mejor amiga y mi equipo.",
+      "Por todos los recuerdos que ya tenemos y los que nos faltan.",
+      "Porque no hay nadie en este mundo que se te compare."
+    ];
+
+    const allReasons = [];
+    for (let i = 0; i < 100; i++) {
+      if (i < customReasons.length) {
+        allReasons.push(customReasons[i]);
+      } else {
+        const template = extraTemplates[i % extraTemplates.length];
+        allReasons.push(`${template} (Razón especial #${i + 1} por ser tú ❤️)`);
+      }
+    }
+
+    const grid = document.getElementById('reasons-grid');
+    allReasons.forEach((reason, index) => {
+      const card = document.createElement('div');
+      card.className = 'reason-card';
+      card.innerHTML = `<span>#${index + 1}</span><p>${reason}</p>`;
+      grid.appendChild(card);
+    });
+
+    function showRandomReason() {
+      const randIndex = Math.floor(Math.random() * allReasons.length);
+      const spot = document.getElementById('spotlight');
+      spot.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        document.getElementById('spot-num').textContent = `Razón #${randIndex + 1}`;
+        document.getElementById('spot-text').textContent = allReasons[randIndex];
+        spot.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    // ==========================================
+    // 6. PÉTALOS DE CEREZO (SAKURA) Y CORAZONES
+    // ==========================================
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 50 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      size: Math.random() * 14 + 10,
+      speedY: Math.random() * 0.9 + 0.35,
+      speedX: (Math.random() - 0.5) * 0.8,
+      opacity: Math.random() * 0.65 + 0.25,
+      char: ['🌸', '❤️', '🫰', '✨'][Math.floor(Math.random() * 4)]
+    }));
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particles.forEach(p => {
+        ctx.globalAlpha = p.opacity;
+        ctx.font = `${p.size}px Arial`;
+        ctx.fillText(p.char, p.x, p.y);
+        p.y += p.speedY;
+        p.x += Math.sin(p.y * 0.02) * 0.6 + p.speedX;
+        if (p.y > height + 20) {
+          p.y = -20;
+          p.x = Math.random() * width;
+        }
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  <\/script>
+</body>
+</html>
