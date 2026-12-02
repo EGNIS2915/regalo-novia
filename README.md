@@ -4,7 +4,11 @@ Página web de regalo con fotos y videos. Es un proyecto estático: no necesita 
 
 ## Cómo verlo
 
-Abre `index.html` en el navegador. También se puede publicar en cualquier hosting estático (GitHub Pages, Netlify, Vercel) usando esta misma carpeta como raíz.
+Abre `index.html` en el navegador o entra a la página publicada:
+
+**https://egnis2915.github.io/regalo-novia/**
+
+También se puede publicar en cualquier hosting estático usando esta misma carpeta como raíz.
 
 ## Estructura
 
@@ -20,4 +24,4 @@ El reproductor de música busca `cancion_malilla.mp3`, pero ese archivo no vení
 
 ## Privacidad
 
-Este repositorio es privado porque contiene fotos y videos personales. No cambiar la visibilidad a pública sin autorización.
+Este repositorio es público para que la página pueda abrirse desde cualquier dispositivo mediante GitHub Pages. Las fotos y videos son accesibles por URL pública. Si se necesita volver a privado, hay que desactivar GitHub Pages o mover el contenido a otro hosting.
