@@ -1579,7 +1579,7 @@
       <div class="music-bars" id="music-bars">
         <span></span><span></span><span></span>
       </div>
-      <span id="music-status">Música K-drama 🎶</span>
+      <span id="music-status">Perreo de Malilla 🔥</span>
     </div>
   </div>
 
@@ -1934,73 +1934,180 @@
     const videos = document.querySelectorAll('.malilla-vid');
     let audioCtx = null;
     let musicBus = null;
+    let noiseBuffer = null;
     let musicTimer = null;
     let musicPlaying = false;
     let wasMusicPlayingBeforeVideo = false;
     let entranceStarted = false;
 
-    // Melodía original estilo K-drama (pentatónica, sin archivos externos)
-    const KDRAMA_MELODY = [
-      [659.25, 0.32], [587.33, 0.32], [523.25, 0.32], [587.33, 0.32], [659.25, 0.64],
-      [783.99, 0.32], [659.25, 0.32], [587.33, 0.64], [523.25, 0.32], [587.33, 0.32],
-      [659.25, 0.32], [587.33, 0.32], [523.25, 0.96], [0, 0.48],
-      [587.33, 0.32], [659.25, 0.32], [783.99, 0.32], [880.00, 0.64], [783.99, 0.32],
-      [659.25, 0.32], [587.33, 0.64], [523.25, 0.32], [587.33, 0.32], [659.25, 0.32],
-      [523.25, 0.96]
+    // Beat original estilo Malilla: dembow, bajo y melodía urbana, sin archivos externos
+    const MALILLA_BPM = 96;
+    const MALILLA_STEP = 60 / MALILLA_BPM / 4;
+    const MALILLA_KICKS = [0, 3, 8, 11, 16, 19, 24, 27];
+    const MALILLA_SNARES = [4, 7, 12, 15, 20, 23, 28, 31];
+    const MALILLA_HATS = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30];
+    const MALILLA_CHORDS = [
+      { root: 110.00, notes: [220.00, 261.63, 329.63] },
+      { root: 87.31, notes: [174.61, 220.00, 261.63] },
+      { root: 130.81, notes: [261.63, 329.63, 392.00] },
+      { root: 98.00, notes: [196.00, 246.94, 293.66] }
     ];
-    const KDRAMA_BASS = [261.63, 196.00, 220.00, 196.00, 174.61, 196.00, 220.00, 261.63];
+    const MALILLA_MELODY = [
+      [440.00, 2], [523.25, 2], [659.25, 2], [587.33, 2],
+      [523.25, 2], [440.00, 2], [392.00, 2], [440.00, 2],
+      [523.25, 2], [659.25, 2], [783.99, 2], [659.25, 2],
+      [587.33, 2], [523.25, 2], [440.00, 4]
+    ];
 
-    function initKdramaAudio() {
+    function initMalillaAudio() {
       if (audioCtx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       audioCtx = new AC();
     }
 
-    function playTone(freq, start, dur, type = 'sine', vol = 0.18) {
-      if (!audioCtx || !musicBus || !freq) return;
+    function getNoiseBuffer() {
+      if (!audioCtx) return null;
+      if (noiseBuffer) return noiseBuffer;
+      const len = Math.floor(audioCtx.sampleRate * 0.5);
+      noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      return noiseBuffer;
+    }
+
+    function playKick(start, vol = 0.52) {
+      if (!audioCtx || !musicBus) return;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150, start);
+      osc.frequency.exponentialRampToValueAtTime(45, start + 0.12);
       gain.gain.setValueAtTime(0.0001, start);
-      gain.gain.exponentialRampToValueAtTime(vol, start + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      gain.gain.exponentialRampToValueAtTime(vol, start + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
       osc.connect(gain);
+      gain.connect(musicBus);
+      osc.start(start);
+      osc.stop(start + 0.24);
+    }
+
+    function playSnare(start, vol = 0.13) {
+      const noise = getNoiseBuffer();
+      if (!noise || !musicBus) return;
+      const src = audioCtx.createBufferSource();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      src.buffer = noise;
+      filter.type = 'bandpass';
+      filter.frequency.value = 1900;
+      filter.Q.value = 0.8;
+      gain.gain.setValueAtTime(vol, start);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.14);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(musicBus);
+      src.start(start);
+      src.stop(start + 0.16);
+    }
+
+    function playHat(start, vol = 0.05, open = false) {
+      const noise = getNoiseBuffer();
+      if (!noise || !musicBus) return;
+      const src = audioCtx.createBufferSource();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+      src.buffer = noise;
+      filter.type = 'highpass';
+      filter.frequency.value = 7500;
+      gain.gain.setValueAtTime(vol, start);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + (open ? 0.12 : 0.035));
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(musicBus);
+      src.start(start);
+      src.stop(start + (open ? 0.14 : 0.05));
+    }
+
+    function playBass(freq, start, dur, vol = 0.17) {
+      if (!audioCtx || !musicBus) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, start);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(420, start);
+      filter.Q.value = 7;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+      gain.gain.setValueAtTime(vol, start + dur * 0.55);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(filter);
+      filter.connect(gain);
       gain.connect(musicBus);
       osc.start(start);
       osc.stop(start + dur + 0.05);
     }
 
-    function scheduleKdramaLoop() {
-      if (!audioCtx || !musicPlaying || !musicBus) return;
-      const now = audioCtx.currentTime + 0.08;
-      let t = now;
-      KDRAMA_MELODY.forEach(([freq, dur]) => {
-        playTone(freq, t, dur * 0.92, 'sine', 0.2);
-        t += dur;
-      });
-      const total = KDRAMA_MELODY.reduce((sum, note) => sum + note[1], 0);
-      KDRAMA_BASS.forEach((freq, i) => {
-        playTone(freq, now + i * (total / KDRAMA_BASS.length), (total / KDRAMA_BASS.length) * 1.7, 'triangle', 0.07);
-      });
-      musicTimer = setTimeout(scheduleKdramaLoop, Math.max(900, (total - 0.35) * 1000));
+    function playPluck(freq, start, dur, vol = 0.075) {
+      if (!audioCtx || !musicBus) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, start);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(2600, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(vol, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(musicBus);
+      osc.start(start);
+      osc.stop(start + dur + 0.03);
     }
 
-    function startKdramaMusic() {
-      initKdramaAudio();
+    function playChord(notes, start, dur, vol = 0.024) {
+      notes.forEach(note => playPluck(note, start, dur, vol));
+    }
+
+    function scheduleMalillaLoop() {
+      if (!audioCtx || !musicPlaying || !musicBus) return;
+      const now = audioCtx.currentTime + 0.08;
+      MALILLA_KICKS.forEach(step => playKick(now + step * MALILLA_STEP));
+      MALILLA_SNARES.forEach(step => playSnare(now + step * MALILLA_STEP));
+      MALILLA_HATS.forEach((step, i) => playHat(now + step * MALILLA_STEP, i % 2 ? 0.032 : 0.055, i === 14 || i === 30));
+      MALILLA_CHORDS.forEach((chord, i) => {
+        const t = now + i * 8 * MALILLA_STEP;
+        playBass(chord.root, t, 8 * MALILLA_STEP * 0.9, 0.17);
+        playChord(chord.notes, t, 8 * MALILLA_STEP * 0.7, 0.022);
+      });
+      let t = now;
+      MALILLA_MELODY.forEach(([freq, steps]) => {
+        const dur = steps * MALILLA_STEP;
+        playPluck(freq, t, dur * 0.9, 0.075);
+        t += dur;
+      });
+      const loopMs = 32 * MALILLA_STEP * 1000;
+      musicTimer = setTimeout(scheduleMalillaLoop, Math.max(900, loopMs - 120));
+    }
+
+    function startMalillaMusic() {
+      initMalillaAudio();
       if (!audioCtx || musicPlaying) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
       musicPlaying = true;
       musicBus = audioCtx.createGain();
-      musicBus.gain.value = 0.16;
+      musicBus.gain.value = 0.17;
       musicBus.connect(audioCtx.destination);
       if (musicBars) musicBars.classList.remove('paused');
-      if (musicStatus) musicStatus.textContent = 'Música K-drama 🎶';
-      scheduleKdramaLoop();
+      if (musicStatus) musicStatus.textContent = 'Perreo de Malilla 🔥';
+      scheduleMalillaLoop();
     }
 
-    function pauseKdramaMusic(updateUI = true) {
+    function pauseMalillaMusic(updateUI = true) {
       musicPlaying = false;
       if (musicTimer) clearTimeout(musicTimer);
       musicTimer = null;
@@ -2018,10 +2125,10 @@
 
     function toggleMusic() {
       if (musicPlaying) {
-        pauseKdramaMusic();
+        pauseMalillaMusic();
       } else {
         videos.forEach(v => v.pause());
-        startKdramaMusic();
+        startMalillaMusic();
       }
     }
 
@@ -2032,7 +2139,7 @@
         });
         if (musicPlaying) {
           wasMusicPlayingBeforeVideo = true;
-          pauseKdramaMusic(false);
+          pauseMalillaMusic(false);
           if (musicBars) musicBars.classList.add('paused');
           if (musicStatus) musicStatus.textContent = 'Video sonando 🎬';
         }
@@ -2041,7 +2148,7 @@
       vid.addEventListener('pause', () => {
         const anyPlaying = Array.from(videos).some(v => !v.paused);
         if (!anyPlaying && wasMusicPlayingBeforeVideo) {
-          startKdramaMusic();
+          startMalillaMusic();
           wasMusicPlayingBeforeVideo = false;
         }
       });
@@ -2056,7 +2163,7 @@
       const textGroup = document.getElementById('intro-text-group');
       if (envelope) envelope.classList.add('opened');
       if (textGroup) textGroup.style.opacity = '0';
-      startKdramaMusic();
+      startMalillaMusic();
       burstHearts(window.innerWidth / 2, window.innerHeight / 2, 28);
 
       if (!countdown || !overlay) {
