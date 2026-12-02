@@ -1020,6 +1020,508 @@
       50% { opacity: 0.2; }
     }
 
+    /* ===== FUSIÓN STITCH + PRODUCCIÓN 2 DIC 2026 ===== */
+    #love-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      z-index: 10002;
+      background: linear-gradient(90deg, var(--pink-neon), var(--gold), #7fe7ff);
+      box-shadow: 0 0 18px rgba(255, 42, 133, 0.9);
+      transition: width 0.12s linear;
+    }
+
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+      animation: auroraFloat 12s ease-in-out infinite alternate;
+    }
+
+    .aurora-1 {
+      width: 72vw;
+      height: 72vw;
+      top: -28vw;
+      left: -22vw;
+      background: radial-gradient(circle, rgba(255, 42, 133, 0.58), transparent 66%);
+    }
+
+    .aurora-2 {
+      width: 64vw;
+      height: 64vw;
+      right: -24vw;
+      bottom: -24vw;
+      background: radial-gradient(circle, rgba(0, 190, 255, 0.38), transparent 66%);
+      animation-delay: -5s;
+    }
+
+    /* INTRO CINEMATOGRÁFICA */
+    #intro-overlay { overflow: hidden; }
+    #intro-overlay.open-curtains .intro-content { opacity: 0; pointer-events: none; }
+
+    .curtain-left,
+    .curtain-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      z-index: 3;
+      background: linear-gradient(90deg, #240611, #741232 50%, #2a0714);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.85);
+      transition: transform 1.6s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+
+    .curtain-left { left: 0; transform-origin: left center; }
+    .curtain-right { right: 0; transform-origin: right center; }
+    .curtain-left::after,
+    .curtain-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 3px, transparent 3px 18px);
+    }
+
+    #intro-overlay.open-curtains .curtain-left { transform: translateX(-102%); }
+    #intro-overlay.open-curtains .curtain-right { transform: translateX(102%); }
+
+    .intro-content {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      transition: opacity 0.45s ease;
+    }
+
+    #intro-text-group { transition: opacity 0.4s ease; }
+
+    .intro-envelope-wrapper {
+      position: relative;
+      width: min(230px, 64vw);
+      height: 150px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease;
+      filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.6));
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    .intro-envelope-wrapper:hover { transform: scale(1.05) rotate(-2deg); }
+
+    .intro-envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff9ec5, #d81b60);
+    }
+
+    .intro-envelope-letter {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 10%;
+      height: 100%;
+      border-radius: 10px;
+      background: #fffaf0;
+      color: #c2185b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .intro-envelope-letter small {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      color: #8a4a67;
+    }
+
+    .intro-envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 64%;
+      border-radius: 14px 14px 0 0;
+      background: linear-gradient(135deg, #ffc2dc, #ff6b9d);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.8s ease;
+      z-index: 4;
+    }
+
+    .intro-envelope-wrapper.opened .intro-envelope-flap { transform: rotateX(180deg); }
+    .intro-envelope-wrapper.opened .intro-envelope-letter { transform: translateY(-36%); }
+
+    .intro-wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ff85b3, #b0004f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      z-index: 5;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    #countdown-display {
+      min-height: 1.1em;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 14vw, 8rem);
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 40px #ff2a85;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    #countdown-display.visible { opacity: 1; animation: popScale 0.9s ease; }
+
+    .shockwave {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      animation: shockwaveAnim 1.2s ease-out forwards;
+    }
+
+    /* DOCK FLOTANTE */
+    .floating-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-width: calc(100vw - 24px);
+      padding: 8px;
+      background: rgba(12, 5, 18, 0.74);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 133, 179, 0.35);
+      border-radius: 50px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.58);
+    }
+
+    .dock-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 50px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      color: #ffd6e7;
+      background: rgba(255, 42, 133, 0.14);
+      border: 1px solid rgba(255, 133, 179, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .dock-pill:hover { transform: translateY(-2px); background: rgba(255, 42, 133, 0.3); }
+    .dock-pill.active {
+      color: #1a0612;
+      background: linear-gradient(135deg, var(--pink-neon), var(--gold));
+      box-shadow: 0 0 22px rgba(255, 42, 133, 0.7);
+    }
+
+    body.party-mode .aurora { opacity: 0.72; }
+    body.party-mode .badge { animation: heartbeat 1.2s infinite, gradientShift 2s linear infinite; }
+    body.party-mode .section-card,
+    body.party-mode .kdrama-card { border-color: var(--gold); box-shadow: 0 0 45px rgba(255, 209, 102, 0.3); }
+
+    /* REVEAL CINEMATOGRÁFICO */
+    .scene-reveal {
+      opacity: 0;
+      transform: translateY(45px) scale(0.96);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scene-reveal.visible { opacity: 1; transform: none; }
+
+    /* TYPEWRITER */
+    .typewriter-box {
+      width: 100%;
+      min-height: 3.2em;
+      max-width: 760px;
+      margin: 0 auto 22px;
+      padding: 14px 20px;
+      border-left: 2px solid rgba(255, 209, 102, 0.75);
+      background: linear-gradient(90deg, rgba(255, 209, 102, 0.08), transparent);
+      color: #fff;
+      font-size: clamp(1rem, 2.4vw, 1.2rem);
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 4px;
+      vertical-align: -2px;
+      background: var(--gold);
+      animation: blink 0.8s step-end infinite;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .hero-actions .btn-scroll { border: 1px solid var(--glass-border); cursor: pointer; }
+
+    /* STITCH */
+    .stitch-box {
+      position: relative;
+      margin: 10px auto 50px;
+      max-width: 760px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(0, 200, 255, 0.38);
+      background: linear-gradient(135deg, rgba(0, 180, 255, 0.13), rgba(255, 133, 179, 0.09));
+      backdrop-filter: blur(16px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+      animation: float 4s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    .stitch-svg {
+      width: 150px;
+      height: 150px;
+      flex-shrink: 0;
+      overflow: visible;
+      animation: wiggle 3.2s ease-in-out infinite;
+    }
+
+    .stitch-ear-left { transform-origin: 46px 66px; animation: earWiggleLeft 2.6s ease-in-out infinite; }
+    .stitch-ear-right { transform-origin: 104px 66px; animation: earWiggleRight 2.6s ease-in-out infinite; }
+    .stitch-box.happy .stitch-svg { animation: snoopyJump 0.75s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .stitch-text h3 {
+      margin-bottom: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      color: #7fe7ff;
+    }
+
+    .stitch-text p { font-size: 0.98rem; line-height: 1.55; color: #f6ebf9; }
+
+    .stitch-hugs {
+      margin-top: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      color: #7fe7ff;
+    }
+
+    .stitch-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+    .stitch-actions button {
+      padding: 10px 18px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(0, 180, 255, 0.16);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .stitch-actions button:hover { transform: translateY(-3px) scale(1.04); background: #00b4ff; }
+
+    .stitch-runner {
+      position: fixed;
+      bottom: 20px;
+      left: -140px;
+      z-index: 9996;
+      font-size: clamp(48px, 9vw, 90px);
+      pointer-events: none;
+      filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5));
+      animation: runAcross 4.2s linear forwards;
+    }
+
+    /* PASTEL */
+    .cake-stage {
+      position: relative;
+      width: min(320px, 80vw);
+      margin: 28px auto 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+
+    .cake-stage:hover { transform: scale(1.04); }
+
+    .cake-emoji {
+      display: block;
+      font-size: clamp(5rem, 15vw, 8rem);
+      line-height: 1;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.3rem;
+      z-index: 2;
+      animation: flicker 0.35s infinite alternate;
+    }
+
+    .cake-stage.blown .candle-flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.2);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    #cake-hint {
+      margin-top: 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+
+    /* CUPÓN VIP */
+    .golden-ticket {
+      position: relative;
+      max-width: 620px;
+      margin: 35px auto 0;
+      padding: 26px;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px dashed rgba(255, 209, 102, 0.8);
+      background: linear-gradient(135deg, rgba(255, 209, 102, 0.2), rgba(255, 42, 133, 0.12));
+    }
+
+    .golden-ticket::before {
+      content: 'VIP';
+      position: absolute;
+      top: 10px;
+      right: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: rgba(255, 209, 102, 0.7);
+    }
+
+    .golden-ticket h3 {
+      margin-bottom: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    .golden-ticket p { font-size: 0.95rem; line-height: 1.6; color: #f6e8d0; }
+
+    .btn-claim {
+      margin-top: 16px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--gold), #ff85b3);
+      color: #2b0715;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(255, 209, 102, 0.4);
+    }
+
+    .btn-claim:disabled { opacity: 0.65; cursor: default; }
+
+    /* WARP Y FUEGOS */
+    .warp-star {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 8px #fff;
+      pointer-events: none;
+      z-index: 9998;
+      animation: warpOut 0.95s ease-out forwards;
+    }
+
+    .firework-particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9997;
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1.1s ease;
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(6vw, 4vh, 0) scale(1.18); }
+    }
+
+    @keyframes earWiggleLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-12deg); }
+    }
+
+    @keyframes earWiggleRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.4); opacity: 0; }
+      60% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shockwaveAnim {
+      to { width: 160vw; height: 160vw; opacity: 0; }
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-3deg); filter: drop-shadow(0 0 12px #ffd166); }
+      to { transform: translateX(-50%) scale(1.12) rotate(3deg); filter: drop-shadow(0 0 22px #ff6b9d); }
+    }
+
+    @keyframes warpOut {
+      to { transform: translate(var(--dx), var(--dy)) scale(3); opacity: 0; }
+    }
+
     @media (max-width: 600px) {
       .snoopy-box { flex-direction: column; text-align: center; }
       .snoopy-svg { width: 110px; height: 110px; }
@@ -1027,34 +1529,58 @@
       .snoopy-actions { justify-content: center; }
       .letter-card { padding: 28px 22px; }
       .kdrama-screen { padding: 28px 22px; }
+      .stitch-box { flex-direction: column; text-align: center; }
+      .stitch-svg { width: 120px; height: 120px; }
+      .stitch-actions { justify-content: center; }
+      .floating-dock { bottom: 10px; gap: 6px; padding: 6px; }
+      .dock-pill { padding: 8px 11px; font-size: 0.72rem; }
+      .typewriter-box { text-align: center; border-left: 0; border-bottom: 2px solid rgba(255, 209, 102, 0.7); }
+      .hero-actions { width: 100%; }
     }
   </style>
 </head>
 <body>
 
-  <!-- AUDIO DE FONDO DEL MALILLA (si existe) -->
-  <audio id="bg-music" loop>
-    <source src="cancion_malilla.mp3" type="audio/mpeg">
-  </audio>
+  <div id="love-progress"></div>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
 
-  <!-- PANTALLA DE ENTRADA -->
+  <!-- PANTALLA DE ENTRADA CINEMATOGRÁFICA -->
   <div id="intro-overlay">
-    <div class="intro-heart">🎬❤️</div>
-    <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px;">
-      Mi K-drama favorito eres tú ✨
-    </h2>
-    <p style="color: #e2d4eb; max-width: 520px; font-size: 1.05rem;">
-      Hoy es tu cumpleaños y empieza nuestra temporada. Sube el volumen y toca el botón para abrir tu regalo 🎁
-    </p>
-    <button class="btn-start" onclick="startExperience()">Comenzar nuestro K-drama 💖🫰</button>
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+    <div class="intro-content">
+      <div class="intro-envelope-wrapper" id="intro-envelope" onclick="triggerGrandEntrance()" onkeydown="if(event.key==='Enter') triggerGrandEntrance()" role="button" tabindex="0" aria-label="Abrir regalo">
+        <div class="intro-envelope-back"></div>
+        <div class="intro-envelope-letter">
+          <span>Ohana ❤️</span>
+          <small>생일 축하해 🫰</small>
+        </div>
+        <div class="intro-envelope-flap"></div>
+        <div class="intro-wax-seal">💙</div>
+      </div>
+      <div id="countdown-display">3</div>
+      <div id="intro-text-group">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.2rem); margin-bottom: 12px;">
+          ¡Llegó una sorpresa galáctica! ✨
+        </h2>
+        <p style="color: #e2d4eb; max-width: 520px; font-size: 1.05rem;">
+          Sube todo el volumen de tu cel y toca el sobre para abrir el telón 🎬🎁
+        </p>
+        <button class="btn-start" onclick="triggerGrandEntrance()">Abrir mi regalo 💙🫰</button>
+      </div>
+    </div>
   </div>
 
-  <!-- BOTÓN FLOTANTE DE MÚSICA -->
-  <div class="music-pill" onclick="toggleMusic()" title="Pausar / Reanudar música">
-    <div class="music-bars" id="music-bars">
-      <span></span><span></span><span></span>
+  <!-- DOCK FLOTANTE -->
+  <div class="floating-dock">
+    <div class="dock-pill" id="party-btn" onclick="togglePartyMode()"><span>🔥 Modo Bellaqueo</span></div>
+    <div class="dock-pill" onclick="toggleMusic()" title="Pausar / Reanudar música">
+      <div class="music-bars" id="music-bars">
+        <span></span><span></span><span></span>
+      </div>
+      <span id="music-status">Música K-drama 🎶</span>
     </div>
-    <span style="font-family: 'Fredoka', sans-serif; font-size: 0.88rem;" id="music-status">El Malilla 🎶</span>
   </div>
 
   <!-- MODAL PARA VER FOTO EN GRANDE -->
@@ -1081,7 +1607,7 @@
     <div class="letter-card" onclick="event.stopPropagation()">
       <h3>Para ti, mi amor 💌</h3>
       <p id="letter-body"></p>
-      <p class="letter-sign">— Tu novio y Snoopy, tu segundo novio 🐶❤️</p>
+      <p class="letter-sign">— Tu novio y El Malilla, tu segundo novio 🎤❤️</p>
       <button onclick="closeLetter()">Guardar carta 💖</button>
     </div>
   </div>
@@ -1094,49 +1620,65 @@
       <div class="badge">🎬 TEMPORADA 1 • SOLO TÚ Y YO 🎬</div>
       <h1>¡Feliz Cumpleaños,<br>Mi Niña Hermosa! ❤️</h1>
       <div class="saludo-rotativo" id="saludo-rotativo" aria-live="polite">Cada día contigo es mi capítulo favorito.</div>
-      <p>
-        Bienvenida a tu propio K-drama: la protagonista eres tú, el final feliz lo escribimos juntos y Snoopy se coló como tu segundo novio. 🐶❤️
-      </p>
-      <a href="#sorpresa" class="btn-scroll">Ver tus sorpresas 🎁</a>
+      <div class="typewriter-box">
+        <span id="typewriter-text"></span><span class="cursor-blink"></span>
+      </div>
+      <div class="hero-actions">
+        <a href="#sorpresa" class="btn-scroll">Ver tus sorpresas 🎁</a>
+        <button class="btn-scroll" onclick="launchFireworksShow()">🎆 Tirar cohetes de cumple</button>
+      </div>
     </header>
 
     <!-- CINTA DE FRASES K-DRAMA -->
     <div class="love-marquee reveal" aria-hidden="true">
       <div class="marquee-track">
         <span>❤️ Mi K-drama favorito eres tú</span>
-        <span>🐶 Snoopy es el segundo novio, yo el primero</span>
+        <span>💙 Stitch y El Malilla son secundarios, yo el primero</span>
         <span>✨ Cada día contigo es mi capítulo favorito</span>
         <span>🎬 Temporada 1: nosotros</span>
         <span>🫰 사랑해</span>
         <span>❤️ Mi K-drama favorito eres tú</span>
-        <span>🐶 Snoopy es el segundo novio, yo el primero</span>
+        <span>💙 Stitch y El Malilla son secundarios, yo el primero</span>
         <span>✨ Cada día contigo es mi capítulo favorito</span>
         <span>🎬 Temporada 1: nosotros</span>
         <span>🫰 사랑해</span>
       </div>
     </div>
 
-    <!-- TARJETA CURSI ESTILO SNOOPY -->
-    <div id="sorpresa" class="snoopy-box reveal" onclick="hugSnoopy(event)" style="cursor:pointer">
-      <svg id="snoopy-svg" class="snoopy-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="60" cy="60" r="56" fill="#FFF5F8" stroke="#FF2A85" stroke-width="3"/>
-        <ellipse cx="42" cy="64" rx="11" ry="22" transform="rotate(12 42 64)" fill="#1E1E24"/>
-        <path d="M45 42C45 31 58 26 72 30C86 34 96 44 95 54C94 63 82 66 70 66H54C47 66 45 54 45 42Z" fill="#FFFFFF" stroke="#1E1E24" stroke-width="3"/>
-        <ellipse cx="94" cy="49" rx="5" ry="4" fill="#1E1E24"/>
-        <path d="M63 43C65 40 69 40 71 43" stroke="#1E1E24" stroke-width="3" stroke-linecap="round"/>
-        <path d="M68 56C74 59 82 58 86 54" stroke="#1E1E24" stroke-width="2.5" stroke-linecap="round"/>
-        <rect x="52" y="66" width="20" height="5" rx="2.5" fill="#FF2A85"/>
-        <path d="M28 34C28 31 24 29 22 32C20 29 16 31 16 34C16 38 22 42 22 42C22 42 28 38 28 34Z" fill="#FF2A85"/>
-        <path d="M98 25C98 23 95 21.5 93.5 23.5C92 21.5 89 23 89 25C89 28 93.5 31 93.5 31C93.5 31 98 28 98 25Z" fill="#FF4D4D"/>
+    <!-- TARJETA STITCH -->
+    <div id="sorpresa" class="stitch-box reveal" onclick="interactStitch(event)" style="cursor:pointer">
+      <svg class="stitch-svg" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" aria-label="Stitch">
+        <ellipse cx="75" cy="137" rx="52" ry="9" fill="rgba(0,0,0,0.25)"/>
+        <g class="stitch-ear-left">
+          <ellipse cx="30" cy="62" rx="20" ry="42" fill="#2e6fbf" stroke="#1d4e8a" stroke-width="3" transform="rotate(-25 30 62)"/>
+          <ellipse cx="32" cy="62" rx="10" ry="29" fill="#7fb3ff" transform="rotate(-25 32 62)"/>
+        </g>
+        <g class="stitch-ear-right">
+          <ellipse cx="120" cy="62" rx="20" ry="42" fill="#2e6fbf" stroke="#1d4e8a" stroke-width="3" transform="rotate(25 120 62)"/>
+          <ellipse cx="118" cy="62" rx="10" ry="29" fill="#7fb3ff" transform="rotate(25 118 62)"/>
+        </g>
+        <ellipse cx="75" cy="92" rx="48" ry="45" fill="#3b82f6" stroke="#1e4f8f" stroke-width="3"/>
+        <ellipse cx="75" cy="104" rx="29" ry="24" fill="#bfdbfe"/>
+        <circle cx="55" cy="79" r="13" fill="#0f172a"/>
+        <circle cx="95" cy="79" r="13" fill="#0f172a"/>
+        <circle cx="55" cy="79" r="5" fill="#fff"/>
+        <circle cx="95" cy="79" r="5" fill="#fff"/>
+        <circle cx="55" cy="79" r="2" fill="#00e5ff"/>
+        <circle cx="95" cy="79" r="2" fill="#00e5ff"/>
+        <path d="M69 101 Q75 108 81 101" stroke="#1e3a5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M60 114 Q75 123 90 114" stroke="#1e3a5f" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="38" cy="108" rx="8" ry="5" fill="rgba(255,255,255,0.4)"/>
+        <ellipse cx="112" cy="108" rx="8" ry="5" fill="rgba(255,255,255,0.4)"/>
+        <path d="M62 122 l-5 8 M88 122 l5 8" stroke="#1e4f8f" stroke-width="3" stroke-linecap="round"/>
+        <path d="M28 34 C28 30 23 28 21 31 C19 28 14 30 14 34 C14 39 21 44 21 44 C21 44 28 39 28 34Z" fill="#ff2a85"/>
       </svg>
-      <div class="snoopy-text">
-        <h3>Mira, aquí está tu segundo novio 🐶</h3>
-        <p>
-          Snoopy dice que él llegó primero, pero que te comparte conmigo. Tócalo para darle apapachos y ver qué dice. 🐾❤️
-        </p>
-        <div id="snoopy-hugs" class="snoopy-hugs">Apapachos: 0</div>
-        <div class="snoopy-actions">
-          <button onclick="event.stopPropagation(); runSnoopy()">🐶 ¡Snoopy, corre!</button>
+      <div class="stitch-text">
+        <h3 id="stitch-title">Mira, aquí está tu Stitch 💙</h3>
+        <p id="stitch-quote">Ohana significa familia, y tú ya eres parte de la mía. Tócame para darme apapachos y ver qué digo. 🌺</p>
+        <div id="stitch-hugs" class="stitch-hugs">Apapachos: 0</div>
+        <div class="stitch-actions">
+          <button onclick="event.stopPropagation(); runStitch()">💙 ¡Stitch, corre!</button>
+          <button onclick="event.stopPropagation(); interactStitch(event)">🌺 Apapacho extra</button>
         </div>
       </div>
     </div>
@@ -1153,6 +1695,12 @@
         <button class="finger-heart-btn love-rain-btn" onclick="heartRain()">🌧️ ¡Lluvia de amor!</button>
       </div>
       <div id="love-counter-msg"></div>
+
+      <div class="cake-stage" onclick="blowCandle()" role="button" tabindex="0" aria-label="Soplar la velita">
+        <span class="candle-flame" id="candle-flame">🔥</span>
+        <span class="cake-emoji">🎂</span>
+        <div id="cake-hint">👆 Toca el pastel para pedir tu deseo</div>
+      </div>
     </section>
 
     <!-- NUESTRA TEMPORADA: CAPÍTULOS -->
@@ -1185,9 +1733,9 @@
 
     <!-- SECCIÓN CON LOS 2 VIDEOS DEL MALILLA -->
     <section class="section-card reveal">
-      <h2 class="section-title">Invitado Especial: <span>El Malilla</span> 🔥🎤</h2>
+      <h2 class="section-title">Tu Segundo Novio: <span>El Malilla</span> 🔥🎤</h2>
       <div class="malilla-msg">
-        "Yo sé que te gusta un chorro El Malilla, y como no pude traértelo hasta acá para cantarte Las Mañanitas, ¡te conseguí estos dos saludos especiales solo para ti! jajaja ❤️"
+        "Mira, aquí está tu segundo novio, El Malilla. Como no pude traértelo hasta acá para cantarte Las Mañanitas, te conseguí estos dos saludos especiales solo para ti. Pero yo sigo siendo el primero, ¿eh? jajaja ❤️"
       </div>
 
       <div class="videos-grid">
@@ -1238,10 +1786,21 @@
       <div class="reasons-grid" id="reasons-grid"></div>
     </section>
 
+    <!-- CUPÓN VIP -->
+    <section class="section-card scene-reveal">
+      <div class="golden-ticket">
+        <h3>🎟️ Cupón VIP de cumpleaños</h3>
+        <p>
+          Válido por un día entero de lo que tú quieras: película, comida, apapachos de Stitch y un concierto privado de El Malilla (o sea, yo cantando desafinado). Toca el botón para reclamarlo.
+        </p>
+        <button class="btn-claim" id="claim-btn" onclick="claimTicket(this)">Reclamar mi cupón 💖</button>
+      </div>
+    </section>
+
     <!-- CARTA SECRETA -->
     <section class="letter-section reveal">
       <h2 class="section-title">Una <span>Carta Secreta</span> 💌</h2>
-      <p style="color: #e2d4eb; max-width: 620px; margin: 0 auto;">Toca el sobre. Snoopy juró que no leyó nada, pero no le creo. 🐶</p>
+      <p style="color: #e2d4eb; max-width: 620px; margin: 0 auto;">Toca el sobre. Stitch y El Malilla juraron que no leyeron nada, pero no les creo. 💙🎤</p>
       <div class="envelope" id="envelope" onclick="openLetter()" onkeydown="if(event.key==='Enter') openLetter()" role="button" tabindex="0" aria-label="Abrir carta secreta">
         <div class="envelope-back"></div>
         <div class="envelope-front"></div>
@@ -1370,35 +1929,99 @@
     // ==========================================
     // 2. MÚSICA Y VIDEOS DEL MALILLA
     // ==========================================
-    const bgMusic = document.getElementById('bg-music');
     const musicBars = document.getElementById('music-bars');
     const musicStatus = document.getElementById('music-status');
     const videos = document.querySelectorAll('.malilla-vid');
+    let audioCtx = null;
+    let musicBus = null;
+    let musicTimer = null;
+    let musicPlaying = false;
     let wasMusicPlayingBeforeVideo = false;
-    bgMusic.volume = 0.45;
+    let entranceStarted = false;
 
-    function startExperience() {
-      document.getElementById('intro-overlay').classList.add('hidden');
-      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 35);
-      bgMusic.play().then(() => {
-        musicBars.classList.remove('paused');
-        musicStatus.textContent = "El Malilla 🎶";
-      }).catch(() => {
-        musicBars.classList.add('paused');
-        musicStatus.textContent = "Poner música 🎶";
+    // Melodía original estilo K-drama (pentatónica, sin archivos externos)
+    const KDRAMA_MELODY = [
+      [659.25, 0.32], [587.33, 0.32], [523.25, 0.32], [587.33, 0.32], [659.25, 0.64],
+      [783.99, 0.32], [659.25, 0.32], [587.33, 0.64], [523.25, 0.32], [587.33, 0.32],
+      [659.25, 0.32], [587.33, 0.32], [523.25, 0.96], [0, 0.48],
+      [587.33, 0.32], [659.25, 0.32], [783.99, 0.32], [880.00, 0.64], [783.99, 0.32],
+      [659.25, 0.32], [587.33, 0.64], [523.25, 0.32], [587.33, 0.32], [659.25, 0.32],
+      [523.25, 0.96]
+    ];
+    const KDRAMA_BASS = [261.63, 196.00, 220.00, 196.00, 174.61, 196.00, 220.00, 261.63];
+
+    function initKdramaAudio() {
+      if (audioCtx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+
+    function playTone(freq, start, dur, type = 'sine', vol = 0.18) {
+      if (!audioCtx || !musicBus || !freq) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(vol, start + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+      osc.connect(gain);
+      gain.connect(musicBus);
+      osc.start(start);
+      osc.stop(start + dur + 0.05);
+    }
+
+    function scheduleKdramaLoop() {
+      if (!audioCtx || !musicPlaying || !musicBus) return;
+      const now = audioCtx.currentTime + 0.08;
+      let t = now;
+      KDRAMA_MELODY.forEach(([freq, dur]) => {
+        playTone(freq, t, dur * 0.92, 'sine', 0.2);
+        t += dur;
       });
+      const total = KDRAMA_MELODY.reduce((sum, note) => sum + note[1], 0);
+      KDRAMA_BASS.forEach((freq, i) => {
+        playTone(freq, now + i * (total / KDRAMA_BASS.length), (total / KDRAMA_BASS.length) * 1.7, 'triangle', 0.07);
+      });
+      musicTimer = setTimeout(scheduleKdramaLoop, Math.max(900, (total - 0.35) * 1000));
+    }
+
+    function startKdramaMusic() {
+      initKdramaAudio();
+      if (!audioCtx || musicPlaying) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      musicPlaying = true;
+      musicBus = audioCtx.createGain();
+      musicBus.gain.value = 0.16;
+      musicBus.connect(audioCtx.destination);
+      if (musicBars) musicBars.classList.remove('paused');
+      if (musicStatus) musicStatus.textContent = 'Música K-drama 🎶';
+      scheduleKdramaLoop();
+    }
+
+    function pauseKdramaMusic(updateUI = true) {
+      musicPlaying = false;
+      if (musicTimer) clearTimeout(musicTimer);
+      musicTimer = null;
+      if (musicBus && audioCtx) {
+        const oldBus = musicBus;
+        oldBus.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+        setTimeout(() => { try { oldBus.disconnect(); } catch (e) {} }, 350);
+        musicBus = null;
+      }
+      if (updateUI) {
+        if (musicBars) musicBars.classList.add('paused');
+        if (musicStatus) musicStatus.textContent = 'Música pausada ⏸️';
+      }
     }
 
     function toggleMusic() {
-      if (bgMusic.paused) {
-        videos.forEach(v => v.pause());
-        bgMusic.play();
-        musicBars.classList.remove('paused');
-        musicStatus.textContent = "El Malilla 🎶";
+      if (musicPlaying) {
+        pauseKdramaMusic();
       } else {
-        bgMusic.pause();
-        musicBars.classList.add('paused');
-        musicStatus.textContent = "Pausada ⏸️";
+        videos.forEach(v => v.pause());
+        startKdramaMusic();
       }
     }
 
@@ -1407,24 +2030,67 @@
         videos.forEach((otherVid, otherIdx) => {
           if (idx !== otherIdx) otherVid.pause();
         });
-        if (!bgMusic.paused) {
+        if (musicPlaying) {
           wasMusicPlayingBeforeVideo = true;
-          bgMusic.pause();
-          musicBars.classList.add('paused');
-          musicStatus.textContent = "Video sonando 🎬";
+          pauseKdramaMusic(false);
+          if (musicBars) musicBars.classList.add('paused');
+          if (musicStatus) musicStatus.textContent = 'Video sonando 🎬';
         }
       });
 
       vid.addEventListener('pause', () => {
         const anyPlaying = Array.from(videos).some(v => !v.paused);
         if (!anyPlaying && wasMusicPlayingBeforeVideo) {
-          bgMusic.play();
-          musicBars.classList.remove('paused');
-          musicStatus.textContent = "El Malilla 🎶";
+          startKdramaMusic();
           wasMusicPlayingBeforeVideo = false;
         }
       });
     });
+
+    function triggerGrandEntrance() {
+      if (entranceStarted) return;
+      entranceStarted = true;
+      const overlay = document.getElementById('intro-overlay');
+      const envelope = document.getElementById('intro-envelope');
+      const countdown = document.getElementById('countdown-display');
+      const textGroup = document.getElementById('intro-text-group');
+      if (envelope) envelope.classList.add('opened');
+      if (textGroup) textGroup.style.opacity = '0';
+      startKdramaMusic();
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 28);
+
+      if (!countdown || !overlay) {
+        if (overlay) overlay.classList.add('hidden', 'open-curtains');
+        startTypewriter();
+        return;
+      }
+
+      countdown.classList.add('visible');
+      let n = 3;
+      countdown.textContent = n;
+      const timer = setInterval(() => {
+        n--;
+        if (n > 0) {
+          countdown.textContent = n;
+          countdown.style.animation = 'none';
+          void countdown.offsetWidth;
+          countdown.style.animation = '';
+        } else {
+          clearInterval(timer);
+          countdown.textContent = '¡Abrir!';
+          setTimeout(() => {
+            overlay.classList.add('open-curtains');
+            pulseShockwave();
+            for (let i = 0; i < 70; i++) createStar(true);
+            setTimeout(() => {
+              overlay.classList.add('hidden');
+              launchFireworksShow();
+              startTypewriter();
+            }, 1150);
+          }, 350);
+        }
+      }, 800);
+    }
 
     // ==========================================
     // 3. BOTÓN DE CORAZONCITOS COREANOS + EXPLOSIÓN
@@ -1504,7 +2170,7 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal, .scene-reveal').forEach(el => observer.observe(el));
 
     // ==========================================
     // 5. LAS 100 RAZONES PARA AMARTE
@@ -1580,7 +2246,7 @@
       "No necesito OST: tu risa es mi canción.",
       "Si esto fuera un K-drama, ya seríamos el final feliz.",
       "Mi lugar favorito en el mundo es a tu lado.",
-      "Mira, aquí está tu segundo novio... pero tú sigues siendo mi primera opción. 🐶"
+      "Stitch y El Malilla son tus segundos novios, pero yo sigo siendo tu primera opción. 💙🎤"
     ];
     let saludoIdx = 0;
     const saludoEl = document.getElementById('saludo-rotativo');
@@ -1594,36 +2260,36 @@
       }, 350);
     }, 4200);
 
-    let snoopyHugs = 0;
-    const snoopyFrases = [
-      "¡Guau! Eres oficialmente mi humana favorita. 🐾",
-      "Snoopy dice que él llegó primero, pero que te comparte conmigo. 🐶",
+    let stitchHugs = 0;
+    const stitchFrases = [
+      "¡Ohana! Eres oficialmente mi humana favorita. 💙",
+      "Stitch dice que El Malilla es el segundo novio, pero él quiere ser el tercero. 🌺",
       "¡Otro apapacho para la novia más bonita del mundo! ❤️",
-      "Snoopy movió tanto la cola que casi sale volando. 🌀",
+      "Stitch movió las orejas de la emoción. 🌀",
       "Misión cumplida: sacarte una sonrisa. 🥰"
     ];
 
-    function hugSnoopy(event) {
+    function interactStitch(event) {
       if (event) event.stopPropagation();
-      snoopyHugs++;
+      stitchHugs++;
       const card = document.getElementById('sorpresa');
-      const text = card ? card.querySelector('.snoopy-text p') : null;
-      const hugs = document.getElementById('snoopy-hugs');
+      const text = document.getElementById('stitch-quote');
+      const hugs = document.getElementById('stitch-hugs');
       if (card) {
         card.classList.remove('happy');
         void card.offsetWidth;
         card.classList.add('happy');
         setTimeout(() => card.classList.remove('happy'), 800);
       }
-      if (text) text.textContent = snoopyFrases[(snoopyHugs - 1) % snoopyFrases.length];
-      if (hugs) hugs.textContent = `Apapachos: ${snoopyHugs}`;
+      if (text) text.textContent = stitchFrases[(stitchHugs - 1) % stitchFrases.length];
+      if (hugs) hugs.textContent = `Apapachos: ${stitchHugs}`;
       burstHearts(window.innerWidth / 2, window.innerHeight * 0.55, 18);
     }
 
-    function runSnoopy() {
+    function runStitch() {
       const runner = document.createElement('div');
-      runner.className = 'snoopy-runner';
-      runner.textContent = '🐶';
+      runner.className = 'stitch-runner';
+      runner.textContent = '💙';
       document.body.appendChild(runner);
       let steps = 0;
       const stepTimer = setInterval(() => {
@@ -1661,7 +2327,7 @@
       },
       {
         titulo: "Capítulo 3: El final feliz que sigo escribiendo",
-        texto: "No sé cuántos capítulos nos faltan, pero sí sé que quiero escribir todos contigo. Tú y yo, en todas las temporadas, con Snoopy como testigo."
+        texto: "No sé cuántos capítulos nos faltan, pero sí sé que quiero escribir todos contigo. Tú y yo, en todas las temporadas, con Stitch y El Malilla como testigos."
       }
     ];
 
@@ -1692,13 +2358,13 @@
 
     const cartaTexto = `Mi amor:
 
-Si estás leyendo esto, es porque ya abriste tu regalo y porque Snoopy aceptó compartirme contigo (aunque dice que él llegó primero).
+Si estás leyendo esto, es porque ya abriste tu regalo y porque Stitch y El Malilla aceptaron compartirme contigo (aunque El Malilla dice que él llegó primero).
 
 Quería recordarte que eres mi persona favorita, mi K-drama favorito y mi lugar seguro. Gracias por cada risa, cada pleito, cada abrazo y cada momento que hacemos juntos.
 
 Feliz cumpleaños, mi niña hermosa. Te amo hoy, mañana y en todas las temporadas que nos quedan.
 
-— Tu novio (y Snoopy, tu segundo novio) ❤️🐶`;
+— Tu novio (y El Malilla, tu segundo novio) ❤️🎤`;
 
     let letterTimer = null;
 
@@ -1735,7 +2401,125 @@ Feliz cumpleaños, mi niña hermosa. Te amo hoy, mañana y en todas las temporad
     }
 
     // ==========================================
-    // 7. PÉTALOS DE CEREZO (SAKURA) Y CORAZONES
+    // 7. EXTRAS DE PRODUCCIÓN: TYPEWRITER, PASTEL, CUPÓN, WARP Y FUEGOS
+    // ==========================================
+    let typewriterTimer = null;
+    const heroSentence = 'Mi niña hermosa: hoy celebramos tu día, y aunque Stitch y El Malilla se cuelen como tus segundos novios, el primero y único que te ama de verdad soy yo. 💙🫰🎂';
+
+    function startTypewriter() {
+      const target = document.getElementById('typewriter-text');
+      if (!target || typewriterTimer) return;
+      target.textContent = '';
+      let i = 0;
+      typewriterTimer = setInterval(() => {
+        target.textContent += heroSentence.charAt(i);
+        i++;
+        if (i >= heroSentence.length) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+        }
+      }, 38);
+    }
+
+    function pulseShockwave() {
+      const wave = document.createElement('div');
+      wave.className = 'shockwave';
+      document.body.appendChild(wave);
+      setTimeout(() => wave.remove(), 1300);
+    }
+
+    function createStar() {
+      const star = document.createElement('div');
+      star.className = 'warp-star';
+      const angle = Math.random() * Math.PI * 2;
+      const maxX = window.innerWidth * 0.72;
+      const maxY = window.innerHeight * 0.72;
+      star.style.setProperty('--dx', `${Math.cos(angle) * (Math.random() * maxX + 40)}px`);
+      star.style.setProperty('--dy', `${Math.sin(angle) * (Math.random() * maxY + 40)}px`);
+      document.body.appendChild(star);
+      setTimeout(() => star.remove(), 1000);
+    }
+
+    function createFirework(x, y) {
+      const colors = ['#ffd166', '#ff2a85', '#7fe7ff', '#ffffff', '#ff85b3', '#b388ff'];
+      for (let i = 0; i < 22; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'firework-particle';
+        particle.style.left = `${x}px`;
+        particle.style.top = `${y}px`;
+        particle.style.background = colors[i % colors.length];
+        particle.style.boxShadow = `0 0 10px ${colors[i % colors.length]}`;
+        document.body.appendChild(particle);
+        const angle = (Math.PI * 2 * i) / 22 + Math.random() * 0.2;
+        const dist = Math.random() * 120 + 50;
+        requestAnimationFrame(() => {
+          particle.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(0.3)`;
+          particle.style.opacity = '0';
+        });
+        setTimeout(() => particle.remove(), 1250);
+      }
+    }
+
+    function launchFireworksShow() {
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+          createFirework(
+            window.innerWidth * (0.15 + Math.random() * 0.7),
+            window.innerHeight * (0.12 + Math.random() * 0.45)
+          );
+        }, i * 260);
+      }
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.45, 24);
+    }
+
+    function blowCandle() {
+      const cake = document.querySelector('.cake-stage');
+      if (!cake || cake.classList.contains('blown')) return;
+      cake.classList.add('blown');
+      const hint = document.getElementById('cake-hint');
+      if (hint) hint.textContent = '¡Deseo pedido! 🎂✨ Ojalá se cumpla todito, mi amor.';
+      createFirework(window.innerWidth / 2, window.innerHeight * 0.38);
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.5, 30);
+    }
+
+    function claimTicket(btn) {
+      if (!btn || btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = 'Cupón reclamado ✅ (válido para siempre)';
+      const ticket = btn.closest('.golden-ticket');
+      if (ticket) {
+        const code = document.createElement('p');
+        code.style.marginTop = '12px';
+        code.style.fontFamily = "'Fredoka', sans-serif";
+        code.style.color = '#ffd166';
+        code.textContent = `Código: STITCH-${Math.floor(1000 + Math.random() * 9000)}-MALILLA`;
+        ticket.appendChild(code);
+      }
+      launchFireworksShow();
+    }
+
+    function togglePartyMode() {
+      const active = document.body.classList.toggle('party-mode');
+      const btn = document.getElementById('party-btn');
+      if (btn) btn.classList.toggle('active', active);
+      if (active) {
+        launchFireworksShow();
+        for (let i = 0; i < 2; i++) setTimeout(() => heartRain(), i * 700);
+      }
+    }
+
+    const loveProgress = document.getElementById('love-progress');
+    function updateLoveProgress() {
+      if (!loveProgress) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      loveProgress.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+    }
+    window.addEventListener('scroll', updateLoveProgress, { passive: true });
+    window.addEventListener('resize', updateLoveProgress);
+    updateLoveProgress();
+
+    // ==========================================
+    // 8. PÉTALOS DE CEREZO (SAKURA) Y CORAZONES
     // ==========================================
     const canvas = document.getElementById('particles-canvas');
     const ctx = canvas.getContext('2d');
